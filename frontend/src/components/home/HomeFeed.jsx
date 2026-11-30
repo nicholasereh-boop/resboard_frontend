@@ -10,10 +10,6 @@ import { AD_SLOTS } from "../ads/adConfig";
 
 const HERO_MS = 4000; // the big card changes to the next story every 4 seconds
 
-function reducedMotion() {
-  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 function Source({ story }) {
   const name = story.author || SITE_NAME;
   const ago = timeAgo(story.published_at);
@@ -31,7 +27,7 @@ function Source({ story }) {
 export function HeroCarousel({ items }) {
   const count = items.length;
   const [index, setIndex] = useState(0);
-  const [userPaused, setUserPaused] = useState(reducedMotion);
+  const [userPaused, setUserPaused] = useState(false); // always starts playing; the pause button still stops it
   const [hovering, setHovering] = useState(false);
   const [focused, setFocused] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);

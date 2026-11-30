@@ -25,8 +25,11 @@ export default function NewsHomePage() {
   const rest = items.slice(hero.length + small.length);
   return (
     <div className="container">
-      <h1 className="nw-h1">News</h1>
-      <NewsNav />
+      {/* "News" and the section tabs share one line, so the big card starts higher up */}
+      <div className="nw-headrow">
+        <h1 className="nw-h1">News</h1>
+        <NewsNav />
+      </div>
       {latest.isLoading && <p className="nw-muted">Loading the latest news…</p>}
       {latest.isError && <p className="nw-error" role="alert">Could not load the news. Please try again.</p>}
       {latest.data && items.length === 0 && <p className="nw-empty">No news has been published yet.</p>}

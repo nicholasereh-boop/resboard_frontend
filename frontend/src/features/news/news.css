@@ -7,6 +7,11 @@
 .nw-muted { color: var(--muted); font-size: 0.9rem; }
 .nw-meta { color: var(--muted); font-size: 0.85rem; margin: 0; }
 .nw-empty { padding: 1rem; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+/* News home: the heading and the section tabs on one line, the big card right under it */
+.nw-headrow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; border-bottom: 1px solid var(--line); margin: 0 0 0.25rem; padding-bottom: 0.5rem; }
+.nw-headrow .nw-h1 { margin: 0; }
+.nw-headrow .nw-nav, .public-shell.page-news .nw-headrow .nw-nav { flex: 1 1 18rem; min-width: 0; border-bottom: 0; margin: 0; padding-bottom: 0; }
+.nw-headrow ~ .hf { padding-top: 0.5rem; }
 .nw-error { color: var(--danger); } .nw-ok { color: var(--ok); } .nw-warn { color: var(--warn); }
 .nw-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); margin-bottom: 1rem; padding-bottom: 0.5rem; }
 .nw-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
