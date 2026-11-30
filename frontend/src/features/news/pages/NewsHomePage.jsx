@@ -4,10 +4,11 @@ import { AD_SLOTS } from "../../../components/ads/adConfig";
 import { HeroCarousel, StoryTile } from "../../../components/home/HomeFeed";
 import StoryMoreFeed from "../../../components/story/StoryMoreFeed";
 import { usePublicMeta } from "../../../hooks/usePublicMeta";
-import { buildBatch } from "../../../utils/homeFeed";
+import { getStories } from "../../../api/public";
+import { MAX_HERO, buildBatch } from "../../../utils/homeFeed";
 import { getNewsFeatured, listNewsArticles } from "../api/news";
 import NewsNav from "../components/NewsNav";
-import { mergeNewest, toFeedItem } from "../utils/feed";
+import { alternateKinds, mergeNewest, toFeedItem } from "../utils/feed";
 import "../../../styles/home-feed.css";
 import "../../../styles/story-page.css";
 import "../news.css";
@@ -21,8 +22,14 @@ export default function NewsHomePage() {
   const lead = (featured.data || []).map(toFeedItem);
   const leadIds = new Set(lead.map((s) => s.id));
   const items = [...lead, ...mergeNewest([], (latest.data?.items || []).map(toFeedItem)).filter((s) => !leadIds.has(s.id))];
-  const { hero, small } = buildBatch(items, [], 0);
-  const rest = items.slice(hero.length + small.length);
+  // The big card alternates news and stories; the cards under it stay news only.
+  const storyQ = useQuery({ queryKey: ["public", "stories", "news-hero"], queryFn: () => getStories({ page_size: MAX_HERO }), staleTime: 60 * 1000, retry: false });
+  const newsHero = buildBatch(items, [], 0).hero;
+  const hero = alternateKinds([...newsHero, ...(storyQ.data?.items || []).slice(0, MAX_HERO)]).slice(0, MAX_HERO);
+  const heroIds = new Set(hero.map((s) => s.id));
+  const others = items.filter((s) => !heroIds.has(s.id));
+  const small = others.slice(0, 4);
+  const rest = others.slice(4);
   return (
     <div className="container">
       <h1 className="nw-h1">News</h1>

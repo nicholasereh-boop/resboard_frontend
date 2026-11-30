@@ -8,7 +8,7 @@ import { hrefOf } from "../../features/news/utils/feed";
 import AdSlot from "../ads/AdSlot";
 import { AD_SLOTS } from "../ads/adConfig";
 
-const HERO_MS = 6000; // the big card changes to the next story every 6 seconds
+const HERO_MS = 4000; // the big card changes to the next story every 4 seconds
 
 function reducedMotion() {
   return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

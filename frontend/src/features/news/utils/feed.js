@@ -14,5 +14,18 @@ export function mergeNewest(stories = [], news = []) {
   return [...stories, ...news].filter((s) => s && (seen.has(s.id) ? false : seen.add(s.id))).sort((a, b) => time(b) - time(a));
 }
 
+// Stories and news taking turns (story, news, story, news...), each kind keeping its own newest-first order; when one kind runs out
+// the other simply continues. Used so the big rotating card shows both stories and news.
+export function alternateKinds(items = []) {
+  const news = items.filter((s) => s?.kind === "news");
+  const stories = items.filter((s) => s && s.kind !== "news");
+  const out = [];
+  for (let i = 0; i < Math.max(news.length, stories.length); i++) {
+    if (stories[i]) out.push(stories[i]);
+    if (news[i]) out.push(news[i]);
+  }
+  return out;
+}
+
 // Where a card leads: news items carry their own address, stories live under /stories.
 export const hrefOf = (item) => item.href || `/stories/${item.slug}`;

@@ -92,7 +92,7 @@ describe("home feed", () => {
     const { container } = show({ stories: stories(20), products: [], categories: [] });
     const title = () => container.querySelector(".hf-slide.is-active .hf-hero-title").textContent;
     expect(title()).toBe("Story 1");
-    act(() => { vi.advanceTimersByTime(6000); });
+    act(() => { vi.advanceTimersByTime(4000); });
     expect(title()).toBe("Story 2");
     fireEvent.click(screen.getByLabelText("Next story"));
     expect(title()).toBe("Story 3");
@@ -176,5 +176,16 @@ describe("home feed", () => {
     const before = titles();
     fireEvent.click(screen.getByRole("button", { name: "Show me a new set of stories" }));
     expect(titles()).not.toBe(before);
+  });
+});
+
+describe("alternateKinds", () => {
+  it("makes stories and news take turns, each keeping its order, and carries on when one kind runs out", async () => {
+    const { alternateKinds } = await import("../features/news/utils/feed");
+    const n = (id) => ({ id: `news-${id}`, kind: "news" });
+    const s = (id) => ({ id });
+    expect(alternateKinds([n(1), n(2), n(3), s(1), s(2)]).map((x) => x.id)).toEqual([1, "news-1", 2, "news-2", "news-3"]);
+    expect(alternateKinds([s(1), s(2)]).map((x) => x.id)).toEqual([1, 2]);
+    expect(alternateKinds([]).length).toBe(0);
   });
 });

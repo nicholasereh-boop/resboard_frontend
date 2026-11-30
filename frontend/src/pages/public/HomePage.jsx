@@ -7,7 +7,7 @@ import { SITE_DESCRIPTION, SITE_NAME } from "../../config";
 import { FEATURES } from "../../features";
 import { usePublicMeta } from "../../hooks/usePublicMeta";
 import { useNewsFeedItems } from "../../features/news/hooks/useNewsFeedItems";
-import { mergeNewest } from "../../features/news/utils/feed";
+import { alternateKinds, mergeNewest } from "../../features/news/utils/feed";
 import "../../styles/home-feed.css";
 
 // The home page is a dark, news-feed style page: one big card that changes from story to story, two cards beside it and a
@@ -52,7 +52,7 @@ export default function HomePage() {
       >
         {(d) => (
           <HomeFeed
-            stories={mergeNewest(poolOf(d.pages), news)}
+            stories={alternateKinds(mergeNewest(poolOf(d.pages), news))}
             products={products.data?.items || []}
             categories={categories.data || []}
             hasMore={Boolean(stories.hasNextPage)}
