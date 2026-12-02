@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { SITE_NAME } from "../../config";
 import SearchBar from "./SearchBar";
-import { EXTENSION_NAV_LINKS, FEATURE_TAGS } from "../../features";
+import { EXTENSION_NAV_LINKS, FEATURE_NEWS, FEATURE_TAGS } from "../../features";
 import UserMenu from "./UserMenu";
 import "../../styles/public-responsive.css";
+import "../../styles/mobile-nav.css";
 
 const LINKS = [
   { to: "/", label: "Home", end: true },
@@ -13,6 +14,25 @@ const LINKS = [
   ...(FEATURE_TAGS ? [{ to: "/tags", label: "Tags" }] : []),
   ...EXTENSION_NAV_LINKS, // Marketplace (each only when its feature is on)
 ];
+
+// Phones get their own compact bar (RB, Stories, Categories, News and a user button) instead of the sidebar menu.
+const MOBILE_LINKS = [
+  { to: "/stories", label: "Stories" },
+  { to: "/categories", label: "Categories" },
+  ...(FEATURE_NEWS ? [{ to: "/news", label: "News" }] : []),
+];
+const MOBILE_MAX = 760; // px; the same width at which styles.css used to switch to the "Menu" button
+
+function useIsMobile() {
+  const read = () => typeof window !== "undefined" && window.innerWidth <= MOBILE_MAX;
+  const [mobile, setMobile] = useState(read);
+  useEffect(() => {
+    const onResize = () => setMobile(read());
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  return mobile;
+}
 
 // Same breakpoint as the CSS in styles/public-responsive.css: at this width and below the menu is a sidebar.
 const SIDEBAR_QUERY = "(max-width: 1024px)";
@@ -23,8 +43,10 @@ export default function Header() {
   const location = useLocation();
   const toggleRef = useRef(null);
   const menuRef = useRef(null);
+  const isMobile = useIsMobile();
 
   useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => { if (isMobile) setOpen(false); }, [isMobile]); // the sidebar does not exist on phones; never leave the page locked
 
   const close = useCallback(() => {
     setOpen(false);
@@ -74,6 +96,22 @@ export default function Header() {
       query?.removeEventListener?.("change", onChange);
     };
   }, [open, close]);
+
+  if (isMobile) {
+    return (
+      <header className="site-header has-mnav">
+        <div className="mnav">
+          <Link to="/" className="mnav-logo" aria-label={`${SITE_NAME} home`}>RB</Link>
+          <nav className="mnav-links" aria-label="Mobile">
+            {MOBILE_LINKS.map((l) => (
+              <NavLink key={l.to} to={l.to}>{l.label}</NavLink>
+            ))}
+          </nav>
+          <UserMenu variant="avatar" />
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header className="site-header">
