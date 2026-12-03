@@ -93,6 +93,8 @@ export default function UserMenu({ variant } = {}) {
     );
   }
 
+
+  
   const name = user.display_name || user.email.split("@")[0];
   const isStaffMember = Boolean(user.is_staff && !user.is_superuser); // staff made by a superuser: their own dashboard, no admin
   const hasExtra = isStaffMember || Boolean(user.is_superuser);
