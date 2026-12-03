@@ -6,7 +6,7 @@ import { useConsent } from "../../privacy/ConsentContext";
 import AnalyticsToggle from "./AnalyticsToggle";
 
 export default function Footer() {
-  const { isStaff } = useAuth() || {};
+  const { user } = useAuth() || {};
   const { mode, reopen } = useConsent();
   return (
     <footer className="site-footer">
@@ -22,7 +22,7 @@ export default function Footer() {
           ) : (
             <button type="button" className="link-button" onClick={reopen}>Privacy settings</button>
           )}
-          {isStaff && <Link to="/admin/stories">Admin</Link>}
+          {user?.is_superuser && <Link to="/admin/stories">Admin</Link>}
         </nav>
       </div>
     </footer>

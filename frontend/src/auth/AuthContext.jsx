@@ -56,9 +56,13 @@ export function AuthProvider({ children }) {
       ready,
       isStaff: Boolean(user?.is_staff),
       login: async (email, password) => startSession(await API.login({ email, password })),
-      // Sign-up never logs anybody in and never says whether the address was already taken (no account enumeration):
-      // the answer is always "check your email". The person logs in afterwards.
-      register: ({ email, password, display_name }) => API.register({ email, password, display_name }),
+      // A new address is signed in by the server (the answer is the user): start the session. An address that already has an account
+      // answers null and nobody is logged in.
+      register: async ({ email, password, display_name }) => {
+        const created = await API.register({ email, password, display_name });
+        if (created?.id) startSession(created);
+        return created;
+      },
       // Reload the user from the server (after a two-step code, MFA setup or a security change).
       refreshUser: async () => {
         const current = await API.me();
