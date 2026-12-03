@@ -16,7 +16,7 @@ import CommentsPage from "./pages/admin/CommentsPage";
 import AnalyticsPage from "./pages/admin/AnalyticsPage";
 import AuditLogsPage from "./pages/admin/AuditLogsPage";
 import UsersPage from "./pages/admin/UsersPage";
-import { staffRoutes } from "./pages/staff/routes";
+import { staffRoutes } from "./pages/staff/Routes";
 import HomePage from "./pages/public/HomePage";
 import PrivacyPage from "./pages/public/PrivacyPage";
 import PublicNotFound from "./pages/public/PublicNotFound";
