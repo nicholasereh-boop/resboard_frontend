@@ -16,6 +16,7 @@ import CommentsPage from "./pages/admin/CommentsPage";
 import AnalyticsPage from "./pages/admin/AnalyticsPage";
 import AuditLogsPage from "./pages/admin/AuditLogsPage";
 import UsersPage from "./pages/admin/UsersPage";
+import { staffRoutes } from "./pages/staff/routes";
 import HomePage from "./pages/public/HomePage";
 import PrivacyPage from "./pages/public/PrivacyPage";
 import PublicNotFound from "./pages/public/PublicNotFound";
@@ -68,6 +69,8 @@ export const routes = [
           ...adminExtensionRoutes,
         ],
       },
+      // The staff dashboard and its writing pages: staff who are not superusers manage their own work here (a superuser has the full /admin).
+      ...staffRoutes,
       // The Academy (extension roadmap): its own layout and navigation, empty when the feature flag is off.
       ...academyRoutes,
       // The public website. Everything that is not /login or /admin lands here (unknown addresses get the public 404).

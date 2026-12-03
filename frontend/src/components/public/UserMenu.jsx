@@ -137,6 +137,7 @@ export default function UserMenu({ variant } = {}) {
         <ul id="user-menu-list" className="user-menu-list">
           <li><Link to="/account">Account</Link></li>
           {user.is_staff && <li><Link to="/admin/stories">Admin</Link></li>}
+          {user.is_staff && !user.is_superuser && <li><Link to="/staff">Dashboard</Link></li>}
           <li><button type="button" onClick={onLogout}>Log out</button></li>
         </ul>
       )}
